@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* SolTally: banknote security printing.
+   Security paper ground, intaglio ink, banknote-green shell, serial red. */
+@theme {
+  --color-paper: #eef2ec;
+  --color-paper-2: #f7f9f5;
+  --color-paper-3: #e2e9e1;
+  --color-ink: #10211e;
+  --color-ink-2: #3c4f4a;
+  --color-ink-3: #5d6f6a;
+  --color-rule: #cbd6cd;
+  --color-note: #0f4c45;
+  --color-note-2: #0b3a35;
+  --color-note-3: #155e55;
+  --color-on-note: #e6f1ec;
+  --color-on-note-2: #a9c7be;
+  --color-gain: #0a8f70;
+  --color-gain-ink: #0b6b55;
+  --color-loss: #c0262d;
+  --color-loss-ink: #a51f26;
+  --color-serial: #c0262d;
+  --color-amber: #9a6a00;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Security-paper fibres: a fixed, non-interactive layer. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(15, 76, 69, 0.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, rgba(192, 38, 45, 0.04) 0 1px, transparent 1.5px);
+  background-size: 37px 41px, 53px 47px;
+}
+
+::selection {
+  background: #0f4c45;
+  color: #eef2ec;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  caret-color: var(--color-note);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-note);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9fb3aa transparent;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The one authored moment: the summary plate is "printed" onto the page. */
+@keyframes press {
+  from {
+    clip-path: inset(0 0 100% 0 round 2rem);
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 2rem);
+    transform: none;
+    filter: blur(0);
+  }
+}
+.press-in {
+  animation: press 900ms var(--ease-press) both;
+}
+
+@keyframes engrave {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.engrave path {
+  stroke-dasharray: var(--len);
+  animation: engrave 1600ms var(--ease-press) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 600ms var(--ease-press) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-in,
+  .engrave path,
+  .rise {
+    animation: none !important;
+    stroke-dasharray: none;
+  }
+}
