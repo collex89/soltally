@@ -5,6 +5,7 @@ import "./globals.css";
 
 
 export const metadata = {
+  metadataBase: new URL("https://soltally.vercel.app"),
   title: "SolTally: your Solana gains, priced to the minute",
   description:
     "Paste a Solana wallet, pick a year and your currency, and get realised gains and losses for every swap, including small tokens other tax apps price at zero. Prices by CoinGecko.",
