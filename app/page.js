@@ -16,6 +16,7 @@ import DeadTokens from "@/components/DeadTokens";
 import Rosette from "@/components/Rosette";
 import { computeReport, computeWrap, makeRateLookup, yearWindows } from "@/lib/gains";
 import YearWrap from "@/components/YearWrap";
+import Hindsight from "@/components/Hindsight";
 import { reportFingerprint, serialFromHash, sha256Hex, money } from "@/lib/format";
 import { SAMPLE_WALLET, SPECIMEN } from "@/lib/sample";
 
@@ -356,6 +357,7 @@ export default function Home() {
                     </div>
                   </div>
                   <YearWrap wrap={result.wrap} currency={view} address={run.address} hash={result.hash} trades={result.trades} rateFor={result.rateFor} />
+                  <Hindsight disposals={result.report.disposals} tokens={result.tokens} currency={view} rateNow={result.rateNow} address={run.address} year={run.year} />
                   <TokenTable tokens={result.report.tokens} currency={view} />
                   <Ledger disposals={result.report.disposals} tokens={result.tokens} currency={view} />
                   <DeadTokens address={run.address} currency={view} rateNow={result.rateNow} />

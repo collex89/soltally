@@ -33,9 +33,10 @@ If you trade on Solana, a big share of your swaps are in tokens that only live i
    - a share card
    - an optional **stamp on Solana**: a memo transaction, signed by your wallet, that writes the report's serial number and SHA-256 fingerprint on mainnet
 
-Two more things come with every report:
+Three more things come with every report:
 
 - **Your year wrap.** Money in (everything the wallet received that year) and money out (everything it sent to other wallets), each transfer valued on the day it moved, with an optional PnL estimate of in minus out. It also shows your busiest month and which half of the year carried most of your swap volume, your most traded token, and a branded card you can save as an image, with or without the PnL line.
+- **Hindsight.** Every token you sold that year, priced again today with CoinGecko's live price: what you sold it for, what that same amount is worth now, the tokens you sold too early (and how much you left on the table) and your best exits (the losses you dodged by selling). It has its own card to save and share.
 - **Dead tokens you still hold.** Tokens in the wallet today with no market, or down more than 90%, with what they cost and the unrealised loss. Every token account locks about 0.002 SOL of rent, so you can burn the dead ones and close their accounts in one signed transaction to get that SOL back. Anything with no price and no record of you buying it (a tokenized stock CoinGecko doesn't price, say) is marked "Check first" and never selected for you.
 
 Every report gets a red serial number, like a banknote. That serial is the start of the report's fingerprint, and it's the same code that goes on chain when you stamp it.
@@ -49,6 +50,7 @@ All market and onchain data comes from the CoinGecko API (Analyst plan). The key
 | `GET /onchain/networks/solana/wallets/{address}/trades` | Every swap in the year, in 30-day windows with cursor paging. Gives the time, tokens, amounts, USD value and per-token USD price at the minute of the trade. This is the core of the report. |
 | `GET /onchain/wallets/{address}/pnl` | Average buy price per token, used as the cost basis for tokens held before the year, plus CoinGecko's all-time realised PnL as a cross-check shown in the report. |
 | `GET /onchain/networks/solana/tokens/multi/{addresses}` | Token names, symbols and logos, and whether the token is listed as a coin on CoinGecko. Tokens with no listing get the "Unlisted, pool-priced" tag. Also the current price of every token the wallet still holds, which is how dead tokens are found. |
+| `GET /onchain/networks/solana/tokens/multi/{addresses}` (5-minute cache) | Today's price for every token you sold, for Hindsight. A token with no price today counts as worth nothing. |
 | `GET /coins/bitcoin/market_chart/range` (in USD and in the chosen currency, including `sol`) | Daily USD-to-local (or USD-to-SOL) rates for the whole year. |
 
 The API routes are in `app/api/` and the client wrapper (with caching and retries) is `lib/server/coingecko.js`. CoinGecko is credited wherever its data is shown.
@@ -98,9 +100,11 @@ app/
   api/rates/route.js   daily USD -> local currency rates
   api/transfers/route.js  money in / out from Solana RPC (year wrap)
   api/holdings/route.js   tokens still held, with price and cost (dead tokens)
+  api/prices/route.js     today's price for each token sold (hindsight)
 lib/
   gains.js             FIFO gains engine and wrap stats (runs in the browser)
   flows.js             values transfers for money in / out
+  hindsight.js         sold-then vs worth-now, per token
   format.js            money formatting, CSV, report fingerprint
   server/coingecko.js  CoinGecko client (server only)
 components/            summary plate, chart, tables, wallet, stamp, share card
