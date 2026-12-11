@@ -6,7 +6,7 @@ Paste a Solana wallet, pick a tax year and a currency, and SolTally works out th
 
 Built for **Long Tail: a CoinGecko API hackathon on Solana** (CoinGecko API x Superteam), Consumer Apps track.
 
-**Live app: [soltally.vercel.app](https://soltally.vercel.app)** · Demo video: _add your link here_
+**Live app: [soltally.vercel.app](https://soltally.vercel.app)** · **Demo video (2:27): [youtu.be/TdjctuRbyAc](https://youtu.be/TdjctuRbyAc)**
 
 ![Landing page](docs/screenshot-landing.png)
 ![Report](docs/screenshot-report.png)
