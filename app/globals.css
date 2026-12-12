@@ -131,7 +131,62 @@ a {
   animation: rise 600ms var(--ease-press) both;
 }
 
+/* Home page flow strip: wallet, year, priced, report. Each step lights up in
+   turn on a 6s loop; the arrow after it nudges forward as the next one starts. */
+@keyframes flow-dot {
+  0%, 22% {
+    background-color: var(--color-note);
+    color: var(--color-on-note);
+    box-shadow: 0 0 0 1px var(--color-note), 0 0 0 5px color-mix(in oklab, var(--color-note) 14%, transparent);
+  }
+  30%, 100% {
+    background-color: var(--color-paper-2);
+    color: var(--color-ink-2);
+    box-shadow: 0 0 0 1px var(--color-rule), 0 0 0 5px transparent;
+  }
+}
+@keyframes flow-label {
+  0%, 22% {
+    color: var(--color-ink);
+  }
+  30%, 100% {
+    color: var(--color-ink-3);
+  }
+}
+.flow-dot,
+.flow-label {
+  animation: 6s var(--ease-spring) infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+.flow-dot {
+  animation-name: flow-dot;
+}
+.flow-label {
+  animation-name: flow-label;
+}
+@keyframes flow-arrow {
+  0%, 100% {
+    transform: none;
+    color: var(--color-ink-3);
+  }
+  6% {
+    transform: translateX(3px);
+    color: var(--color-note);
+  }
+  14% {
+    transform: none;
+    color: var(--color-ink-3);
+  }
+}
+.flow-arrow {
+  animation: flow-arrow 6s var(--ease-spring) infinite;
+  animation-delay: calc(var(--i) * 1.5s + 1.15s);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .flow-dot,
+  .flow-label,
+  .flow-arrow,
   .press-in,
   .engrave path,
   .rise {

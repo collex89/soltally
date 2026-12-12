@@ -17,6 +17,7 @@ import Rosette from "@/components/Rosette";
 import { computeReport, computeWrap, makeRateLookup, yearWindows } from "@/lib/gains";
 import YearWrap from "@/components/YearWrap";
 import Hindsight from "@/components/Hindsight";
+import FlowStrip from "@/components/FlowStrip";
 import { reportFingerprint, serialFromHash, sha256Hex, money } from "@/lib/format";
 import { SAMPLE_WALLET, SPECIMEN } from "@/lib/sample";
 
@@ -212,7 +213,10 @@ export default function Home() {
             <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-ink-2">
               Paste a wallet. SolTally prices every swap at the minute it happened, including the small tokens most tax apps show as zero, and converts each one to your currency at that day&apos;s rate.
             </p>
-            <div className="mt-8">
+            <div className="mt-6">
+              <FlowStrip />
+            </div>
+            <div className="mt-6">
               <ReportForm key={form.key} initial={form.initial} onSubmit={build} onSample={(o) => build({ address: SAMPLE_WALLET, sample: true, ...o })} busy={busy} />
             </div>
           </div>
