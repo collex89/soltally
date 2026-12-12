@@ -6,7 +6,7 @@ Paste a Solana wallet, pick a tax year and a currency, and SolTally works out th
 
 Built for **Long Tail: a CoinGecko API hackathon on Solana** (CoinGecko API x Superteam), Consumer Apps track.
 
-**Live app: [soltally.vercel.app](https://soltally.vercel.app)** · **Demo video (2:44): [youtu.be/0QyNfUjMWjM](https://youtu.be/0QyNfUjMWjM)**
+**Live app: [soltally.vercel.app](https://soltally.vercel.app)** · **How it works: [soltally.vercel.app/how-it-works](https://soltally.vercel.app/how-it-works)** · **Demo video (2:44): [youtu.be/0QyNfUjMWjM](https://youtu.be/0QyNfUjMWjM)**
 
 ![Landing page](docs/screenshot-landing.png)
 ![Report](docs/screenshot-report.png)
@@ -94,6 +94,7 @@ Import the repo in Vercel, add `COINGECKO_API_KEY` (and ideally `SOLANA_RPC`) un
 ```
 app/
   page.js              the whole app (form, progress, report)
+  how-it-works/page.js features, method and docs
   api/trades/route.js  wallet swaps, one 30-day window per call
   api/pnl/route.js     average buy prices + all-time PnL
   api/tokens/route.js  token names, logos, listed or not
